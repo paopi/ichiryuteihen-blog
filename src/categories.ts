@@ -47,7 +47,7 @@ export const categoryByLabel = Object.fromEntries(
 ) as Record<string, CategoryDef>;
 
 /** フォールバック定義（未知カテゴリ用） */
-export const fallbackCategory: CategoryDef = { label: 'その他', id: 'other', icon: '📝' };
+export const fallbackCategory: CategoryDef = categories.find((c) => c.id === 'other')!;
 
 /** 表示名から CSS クラス名を取得 */
 export function thumbClass(label: string): string {

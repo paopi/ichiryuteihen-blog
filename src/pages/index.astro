@@ -55,12 +55,12 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
             )}
             <div class="card-meta">
               <h3 class="card-title">
-                <a href={`/posts/${post.id}`}>{post.data.title}</a>
+                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
               </h3>
               <p class="card-excerpt">{post.data.description}</p>
               <div class="card-footer">
                 <span class="card-date">{dateStr}</span>
-                <a href={`/posts/${post.id}`} class="read-more">続きを読む →</a>
+                <a href={`/posts/${post.id}/`} class="read-more">続きを読む →</a>
               </div>
             </div>
           </article>

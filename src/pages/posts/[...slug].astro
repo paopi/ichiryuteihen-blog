@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { readingMinutes } from '../../reading-time';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -19,6 +20,15 @@ export async function getStaticPaths() {
 
 const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
+
+// SNS で共有されたときの画像。拡大はせず、WebP 非対応のサービスに備えて JPEG にする
+const thumbnail = post.data.thumbnail;
+let ogImage;
+if (thumbnail) {
+  const width = Math.min(thumbnail.width, 1200);
+  const image = await getImage({ src: thumbnail, width, format: 'jpg' });
+  ogImage = { src: image.src, width, height: Math.round((thumbnail.height * width) / thumbnail.width) };
+}
 ---
 
 <ArticleLayout
@@ -26,6 +36,8 @@ const { Content } = await render(post);
   description={post.data.description}
   category={post.data.category}
   date={post.data.date}
+  readingMinutes={readingMinutes(post.body ?? '')}
+  ogImage={ogImage}
   prev={prev}
   next={next}
 >

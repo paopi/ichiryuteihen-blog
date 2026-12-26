@@ -408,7 +408,7 @@ Claude Code のサンドボックスが有効な環境では、`~/.claude/script
 
 **Edit / Write ツールなら編集できます。** サンドボックスの制限とツールの制限は別物なので、「Bash で弾かれた＝不可能」ではありません。
 
-サンドボックスまわりの制限については、[Claude Code × WSL2 環境構築のハマりポイント集](/posts/claude-code-wsl2-pitfalls)にも書いています。
+サンドボックスまわりの制限については、[Claude Code × WSL2 環境構築のハマりポイント集](/posts/claude-code-wsl2-pitfalls/)にも書いています。
 
 ## まとめ
 
@@ -424,5 +424,5 @@ Claude Code のサンドボックスが有効な環境では、`~/.claude/script
 
 ## 関連記事
 
-- [Claude Code × WSL2 環境構築のハマりポイント集](/posts/claude-code-wsl2-pitfalls) — Node.js のバージョン、sudo、Sandbox の書き込み制限など、環境側の落とし穴
-- [Claude Code（WSL2）でクリップボードの画像を渡す方法](/posts/claude-code-wsl2-clipboard-image) — 足りない機能をスキルの自作で埋める例
+- [Claude Code × WSL2 環境構築のハマりポイント集](/posts/claude-code-wsl2-pitfalls/) — Node.js のバージョン、sudo、Sandbox の書き込み制限など、環境側の落とし穴
+- [Claude Code（WSL2）でクリップボードの画像を渡す方法](/posts/claude-code-wsl2-clipboard-image/) — 足りない機能をスキルの自作で埋める例
