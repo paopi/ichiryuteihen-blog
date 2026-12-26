@@ -1,0 +1,86 @@
+---
+// 記事の最後に出す「書いた人」の枠。吹き出しと顔は、記事の先頭の writer で指定する
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  say: string;
+  face: ImageMetadata;
+}
+
+const { say, face } = Astro.props;
+---
+
+<aside class="writer" aria-label="書いた人">
+  <div class="writer-text">
+    <p class="writer-say">{say}</p>
+    <p class="writer-who">
+      <strong>書いた人: 一留</strong><br />
+      自作ゲームや解説動画を作りながら、困ったことと直し方を書いています。
+    </p>
+  </div>
+  <img class="writer-face" src={face.src} alt="" width="112" height="112" loading="lazy" decoding="async" />
+</aside>
+
+<style>
+  .writer {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin: 40px 0;
+  }
+
+  .writer-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .writer-say {
+    position: relative;
+    margin: 0;
+    padding: 14px 18px;
+    border: 2px solid #888;
+    border-radius: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  /* 吹き出しのしっぽ。枠線を隠すため、ページの地の色で塗る */
+  .writer-say::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    right: -10px;
+    width: 16px;
+    height: 16px;
+    border: solid #888;
+    border-width: 2px 2px 0 0;
+    background-color: var(--color-bg);
+    transform: rotate(45deg);
+  }
+
+  .writer-who {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .writer-face {
+    flex: none;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ebe7de;
+  }
+
+  @media (max-width: 480px) {
+    .writer {
+      gap: 14px;
+    }
+
+    .writer-face {
+      width: 84px;
+      height: 84px;
+    }
+  }
+</style>
