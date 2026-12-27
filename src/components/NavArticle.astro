@@ -1,0 +1,27 @@
+---
+// 記事の下の「前の記事・次の記事」。サムネイルが無い記事は、一覧と同じカテゴリの絵を出す
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import ArticleThumb from './ArticleThumb.astro';
+import { shouldContain } from '../thumbnail';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  label: string;
+}
+
+const { post, label } = Astro.props;
+const { title, category, thumbnail, thumb } = post.data;
+---
+
+<a href={`/posts/${post.id}/`}>
+  <div class:list={['nav-thumb', { 'is-contain': thumbnail && shouldContain(thumbnail) }]}>
+    {thumbnail
+      ? <Image src={thumbnail} alt="" width={240} densities={[1]} />
+      : <ArticleThumb category={category} motif={thumb?.motif ?? 'terminal'} />}
+  </div>
+  <div class="nav-text">
+    <span class="nav-label">{label}</span>
+    {title}
+  </div>
+</a>

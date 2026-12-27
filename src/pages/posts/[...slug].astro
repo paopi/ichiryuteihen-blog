@@ -12,8 +12,8 @@ export async function getStaticPaths() {
     params: { slug: post.id },
     props: {
       post,
-      prev: index < sorted.length - 1 ? { slug: sorted[index + 1].id, title: sorted[index + 1].data.title } : null,
-      next: index > 0 ? { slug: sorted[index - 1].id, title: sorted[index - 1].data.title } : null,
+      prev: sorted[index + 1] ?? null,
+      next: sorted[index - 1] ?? null,
     },
   }));
 }
