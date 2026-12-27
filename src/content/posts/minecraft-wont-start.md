@@ -3,7 +3,7 @@ title: "Minecraftが起動しない時の対処法（Java版）"
 date: 2026-04-03
 updated: 2026-12-27
 category: "ゲーム"
-description: "ランチャーは開くのにゲームが起動しない問題の解決策。Javaの再インストール、グラフィックドライバーの更新、ログファイルの確認方法まで。"
+description: "ランチャーは開くのにゲームが起動しない問題の解決策。Javaの設定の確認、グラフィックドライバーの更新、ログファイルの確認方法まで。"
 tags: ["Minecraft", "Java版", "起動トラブル"]
 thumb:
   motif: "app-error"
