@@ -17,6 +17,8 @@ const posts = defineCollection({
     thumb: z.object({
       motif: z.string(),
     }).optional(),
+    // 記事の中で動く道具。濁点の記事のコピーのボタンと変換の箱
+    tool: z.enum(['dakuten']).optional(),
     // 記事の最後の「書いた人」の枠。書かなければ枠は出ない
     writer: z.object({
       say: z.string(),
