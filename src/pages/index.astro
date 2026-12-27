@@ -4,13 +4,15 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { categories, categoryByLabel, fallbackCategory } from '../categories';
 import ArticleThumb from '../components/ArticleThumb.astro';
+import { shouldContain } from '../thumbnail';
 
 const allPosts = await getCollection('posts');
 const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
+// 自動広告が記事カードの中に入って一覧が崩れるので、トップには広告を出さない（disableAds）
 ---
 
-<BaseLayout title="一留底辺ブログ - ゲーム・ITのTips集">
+<BaseLayout title="一留底辺ブログ - ゲーム・ITのTips集" disableAds>
   <main class="site-main" id="main-content" tabindex="-1">
 
     <!-- ヒーロー -->
@@ -36,13 +38,10 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
         const cat = post.data.category;
         const dateStr = post.data.date.toLocaleDateString('ja-JP');
         const thumb = post.data.thumb;
-        const image = post.data.thumbnail;
-        const ratio = image ? image.width / image.height : 0;
-        const isContain = ratio < 1.25 || ratio > 2;
         return (
           <article class="article-card" data-category={cat}>
             {post.data.thumbnail ? (
-              <div class:list={['card-thumbnail-image', { 'is-contain': isContain }]}>
+              <div class:list={['card-thumbnail-image', { 'is-contain': shouldContain(post.data.thumbnail) }]}>
                 <Image src={post.data.thumbnail} alt={post.data.title} width={800} densities={[1]} />
                 <span class="editorial-eyebrow">{(categoryByLabel[cat] ?? fallbackCategory).eyebrowLabel}</span>
               </div>
@@ -112,6 +111,12 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
           card.classList.add('card-fade-in');
         });
         loadedCount += batch.length;
+        rememberCount();
+      }
+
+      // 記事から「戻る」で帰ってきた時に同じ所まで出せるよう、出した件数を履歴に残す
+      function rememberCount() {
+        window.history.replaceState({ ...window.history.state, listCount: loadedCount }, '');
       }
 
       // 一覧の終わりが画面の中に見えている間は、続きを出す（縦に長い画面や縮小表示でも止まらないように）
@@ -124,12 +129,16 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
 
       function resetAndLoad(category: string, categoryId: string) {
         currentCategory = category;
-        loadedCount = 0;
+        // 戻ってきた時は、前に出していた件数を一度に出す。
+        // 一覧が短くなる瞬間があるとブラウザが覚えている位置がずれるので、隠すのは残りだけにする
+        const restored = Number(window.history.state?.listCount) || 0;
+        const shown = getFiltered().slice(0, restored);
+        loadedCount = shown.length;
         allCards.forEach(function (card) {
-          card.style.display = 'none';
+          card.style.display = shown.includes(card) ? '' : 'none';
           card.classList.remove('card-fade-in');
         });
-        loadMore();
+        if (loadedCount === 0) loadMore();
         fillViewport();
 
         if (filterArea) {

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
 import Comments from '../components/Comments.astro';
 import WriterBox from '../components/WriterBox.astro';
+import NavArticle from '../components/NavArticle.astro';
 import { badgeClass as getBadgeClass } from '../categories';
 
 interface Props {
@@ -14,8 +16,8 @@ interface Props {
   readingMinutes: number;
   ogImage?: { src: string; width: number; height: number };
   writer?: { say: string; face: ImageMetadata };
-  prev?: { slug: string; title: string } | null;
-  next?: { slug: string; title: string } | null;
+  prev?: CollectionEntry<'posts'> | null;
+  next?: CollectionEntry<'posts'> | null;
 }
 
 const { title, description, category, date, updated, readingMinutes, ogImage, writer, prev, next } = Astro.props;
@@ -64,18 +66,8 @@ const formatDate = (value: Date) => value.toLocaleDateString('ja-JP', {
       <!-- 記事ナビ -->
       {(prev || next) && (
         <nav class="article-nav" aria-label="前後の記事">
-          {prev && (
-            <a href={`/posts/${prev.slug}/`}>
-              <span class="nav-label">← 前の記事</span>
-              {prev.title}
-            </a>
-          )}
-          {next && (
-            <a href={`/posts/${next.slug}/`}>
-              <span class="nav-label">次の記事 →</span>
-              {next.title}
-            </a>
-          )}
+          {prev && <NavArticle post={prev} label="← 前の記事" />}
+          {next && <NavArticle post={next} label="次の記事 →" />}
         </nav>
       )}
 

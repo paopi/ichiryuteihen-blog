@@ -587,6 +587,15 @@ img {
   color: var(--color-accent);
 }
 
+/* 明るい表示の --color-accent は小さい字には薄いので、本文のリンクと同じ濃い青にする */
+[data-theme="light"] .card-meta .read-more {
+  color: var(--color-link);
+}
+
+[data-theme="light"] .article-card:hover .read-more {
+  color: var(--color-link-hover);
+}
+
 
 .card-title {
   font-size: 1rem;
@@ -1121,6 +1130,9 @@ img {
 .article-nav a {
   flex: 1;
   min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
   background-color: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
@@ -1140,6 +1152,49 @@ img {
   font-size: 0.75rem;
   color: var(--color-text-secondary);
   margin-bottom: 0.25rem;
+}
+
+.article-nav .nav-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-thumb {
+  flex: none;
+  width: 108px;
+  height: 72px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.nav-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nav-thumb.is-contain {
+  background: #1a1a1a;
+}
+
+.nav-thumb.is-contain img {
+  object-fit: contain;
+}
+
+/* 一覧用の絵を小さい枠に合わせる */
+.nav-thumb .editorial-thumb {
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+
+.nav-thumb .motif {
+  width: 44px;
+  height: 44px;
+}
+
+.nav-thumb .editorial-eyebrow {
+  display: none;
 }
 
 /* 関連記事 */
@@ -1372,8 +1427,10 @@ img {
  * ダークは transparent_dark を渡しているので、iframe の背景はこの枠の色が透ける。
  */
 .comments {
-  margin-top: 3rem;
-  padding-top: 2rem;
+  /* 記事本文（.article-page の内側）と同じ幅にそろえる */
+  width: min(740px, 100% - 2.5rem);
+  margin: 3rem auto 0;
+  padding: 2rem 0;
   border-top: 1px solid var(--color-border);
 }
 
