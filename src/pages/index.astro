@@ -63,7 +63,7 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
               <p class="card-excerpt">{post.data.description}</p>
               <div class="card-footer">
                 <span class="card-date">{dateStr}</span>
-                <a href={`/posts/${post.id}/`} class="read-more">続きを読む →</a>
+                <span class="read-more" aria-hidden="true">続きを読む →</span>
               </div>
             </div>
           </article>
@@ -114,6 +114,14 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
         loadedCount += batch.length;
       }
 
+      // 一覧の終わりが画面の中に見えている間は、続きを出す（縦に長い画面や縮小表示でも止まらないように）
+      function fillViewport() {
+        if (!sentinel) return;
+        while (loadedCount < getFiltered().length && sentinel.getBoundingClientRect().top < window.innerHeight) {
+          loadMore();
+        }
+      }
+
       function resetAndLoad(category: string, categoryId: string) {
         currentCategory = category;
         loadedCount = 0;
@@ -122,6 +130,7 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
           card.classList.remove('card-fade-in');
         });
         loadMore();
+        fillViewport();
 
         if (filterArea) {
           filterArea.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach(function (button) {
@@ -175,20 +184,8 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
 
       if (!sentinel || !window.IntersectionObserver) return;
 
-      let scrollEnabled = false;
-
-      window.addEventListener('scroll', function onFirstScroll() {
-        scrollEnabled = true;
-        window.removeEventListener('scroll', onFirstScroll);
-      }, { passive: true });
-
       const observer = new IntersectionObserver(function (entries) {
-        if (!scrollEnabled) return;
-        if (!entries[0].isIntersecting) return;
-        const filtered = getFiltered();
-        if (loadedCount < filtered.length) {
-          loadMore();
-        }
+        if (entries[0].isIntersecting) fillViewport();
       }, { rootMargin: '0px' });
 
       observer.observe(sentinel);
