@@ -7,7 +7,7 @@ description: "Steam版 The Escapists 2 を日本語化する方法。2026年12�
 tags: ["Steam", "日本語化", "The Escapists 2"]
 thumbnail: "../../assets/escapists2-title-japanese.png"
 writer:
-  say: "ファイルを1つ入れ替えるだけで、ちゃんと日本語になったよ。有志の人に感謝。"
+  say: "ファイルを1つ入れ替えるだけで、ちゃんと日本語になったゾね。有志の人に感謝。"
   face: ../../assets/writer-face-talk.svg
 thumb:
   motif: "localize"

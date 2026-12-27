@@ -7,7 +7,7 @@ description: "WSL2上のClaude Code CLIにWindowsのクリップボード画像�
 tags: ["Claude Code", "WSL2", "クリップボード", "スキル"]
 thumbnail: "../../assets/claude-code-wsl2-clipboard-image.png"
 writer:
-  say: "今の僕はWindows版だけど、WSL2で使ってる人はこれで画像を渡せるよ。"
+  say: "今の僕はWindows版だけど、WSL2で使ってる人はこれで画像を渡せるゾね。"
   face: ../../assets/writer-face-normal.svg
 ---
 
