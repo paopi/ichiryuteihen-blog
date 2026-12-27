@@ -15,6 +15,11 @@ const posts = defineCollection({
     thumb: z.object({
       motif: z.string(),
     }).optional(),
+    // 記事の最後の「書いた人」の枠。書かなければ枠は出ない
+    writer: z.object({
+      say: z.string(),
+      face: image(),
+    }).optional(),
   }),
 });
 
