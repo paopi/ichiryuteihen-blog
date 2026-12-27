@@ -1,6 +1,7 @@
 ---
 title: "Claude Code（WSL2）でクリップボードの画像を渡す方法"
 date: 2026-04-04
+updated: 2026-12-27
 category: "IT"
 description: "WSL2上のClaude Code CLIにWindowsのクリップボード画像を渡す方法。PowerShellスクリプトとカスタムスキルで「スクショ見て」が使えるようになります。"
 tags: ["Claude Code", "WSL2", "クリップボード", "スキル"]
@@ -102,7 +103,7 @@ allowed-tools: Bash, Read
 ### ポイント
 
 - `disable-model-invocation: true` を指定すると、**AI が自動的にこのスキルを読み込むことがなくなり**、`/clip` と入力したときだけ動くようになります。会話の流れで勝手に発動してほしくない手動操作向けの設定です
-- `allowed-tools: Bash, Read` で、使えるツールを Bash と Read に限定しています
+- `allowed-tools: Bash, Read` で、Bash と Read を毎回の確認なしで使えるようにしています
 - `wslpath -w` で WSL パスを Windows パスに変換しています（PowerShell は Windows パスしか理解できないため）
 
 ## 4. 使い方

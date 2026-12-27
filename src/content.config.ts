@@ -8,6 +8,8 @@ const posts = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     date: z.date(),
+    // 内容を直した日。書いた記事だけに「更新」が出る。並び順は date のまま
+    updated: z.date().optional(),
     category: z.enum(categoryLabels as [string, ...string[]]),
     description: z.string(),
     tags: z.array(z.string()).optional().default([]),
