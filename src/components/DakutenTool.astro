@@ -1,0 +1,268 @@
+---
+// 濁点の記事の「コピーのボタン」と「変換の箱」の動きと見た目。
+// 文字と箱そのものは記事の Markdown に書いてある（JavaScript がなくても、文字を選んでコピーできる）
+---
+
+<noscript>
+  <style is:inline>
+    .dakuten-box, .dakuten-tool [data-copy="mark"] { display: none !important; }
+    .dakuten-tool .dakuten-nojs { display: block; }
+  </style>
+</noscript>
+
+<script>
+  import { DAKUTEN, addDakuten, spokenName } from '../dakuten';
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // 新しい方法が使えないブラウザ用。見えない欄に入れて、選んでコピーする
+      const focused = document.activeElement;
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.readOnly = true;
+      area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.append(area);
+      area.focus({ preventScroll: true });
+      area.setSelectionRange(0, text.length);
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        // 下で「コピーできませんでした」と出す
+      }
+      area.remove();
+      if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
+      return copied;
+    }
+  }
+
+  const timers = new WeakMap<HTMLElement, number>();
+
+  /** ボタンの字を少しの間だけ変えて、コピーできたことを見せる */
+  function flash(button: HTMLButtonElement, done: string) {
+    button.dataset.label ??= button.textContent ?? '';
+    window.clearTimeout(timers.get(button));
+    button.textContent = done;
+    button.classList.add('is-copied');
+    timers.set(button, window.setTimeout(() => {
+      button.textContent = button.dataset.label ?? '';
+      button.classList.remove('is-copied');
+    }, 1500));
+  }
+
+  function initChars(tool: HTMLElement) {
+    const status = tool.querySelector<HTMLElement>('.dakuten-status');
+    tool.querySelectorAll<HTMLElement>('span[data-copy]').forEach((span) => {
+      const label = span.textContent ?? '';
+      const isMark = span.dataset.copy === 'mark';
+      const text = isMark ? DAKUTEN : label;
+      const name = isMark ? '濁点だけ' : `「${label}」`;
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = span.className;
+      button.textContent = label;
+      button.setAttribute('aria-label', isMark ? '濁点だけをコピー' : `${spokenName(label)}をコピー`);
+      button.addEventListener('click', async () => {
+        const copied = await copyText(text);
+        if (copied) flash(button, '✓');
+        if (status) status.textContent = copied ? `${name}をコピーしました` : `コピーできませんでした。もう一度押してください`;
+      });
+      span.replaceWith(button);
+    });
+  }
+
+  function initBox(box: HTMLElement) {
+    const input = box.querySelector<HTMLTextAreaElement>('#dakuten-in');
+    const output = box.querySelector<HTMLTextAreaElement>('#dakuten-out');
+    const button = box.querySelector<HTMLButtonElement>('button');
+    const status = box.querySelector<HTMLElement>('.dakuten-status');
+    if (!input || !output || !button || !status) return;
+
+    const update = () => {
+      output.value = addDakuten(input.value);
+      status.textContent = '';
+    };
+    input.addEventListener('input', update);
+    // 「戻る」や再読み込みで、入れた文章が残っていることがある
+    window.addEventListener('pageshow', update);
+    update();
+
+    button.addEventListener('click', async () => {
+      if (!output.value) {
+        status.textContent = '先に文章を入れてください';
+        input.focus();
+        return;
+      }
+      const copied = await copyText(output.value);
+      if (copied) flash(button, '✓ コピーしました');
+      status.textContent = copied ? '' : 'コピーできませんでした。上の文章を選んでコピーしてください';
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('.dakuten-tool').forEach(initChars);
+  document.querySelectorAll<HTMLElement>('.dakuten-box').forEach(initBox);
+</script>
+
+<style is:global>
+  .dakuten-tool,
+  .dakuten-box {
+    margin: 1rem 0 1.5rem;
+  }
+
+  .dakuten-tool .dakuten-nojs {
+    display: none;
+  }
+
+  .dakuten-main {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dakuten-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid #888;
+    border-radius: var(--border-radius);
+    background-color: var(--color-bg-card);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+  }
+
+  button.dakuten-btn {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button.dakuten-btn:hover {
+    border-color: var(--color-link);
+    color: var(--color-link);
+  }
+
+  button.dakuten-btn.is-copied {
+    border-color: var(--color-badge-it-text);
+    background-color: var(--color-badge-it-bg);
+    color: var(--color-badge-it-text);
+  }
+
+  .dakuten-main .dakuten-btn {
+    min-width: 0;
+    min-height: 64px;
+    padding: 0;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .dakuten-mark {
+    margin-top: 8px;
+    padding: 0 20px;
+    font-size: 1rem;
+  }
+
+  .article-body .dakuten-status {
+    min-height: 1.75em;
+    margin: 6px 0;
+    color: var(--color-badge-it-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .dakuten-more summary {
+    padding: 10px 0;
+    color: var(--color-link);
+    cursor: pointer;
+  }
+
+  .dakuten-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+  }
+
+  .dakuten-row div {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(9, 44px);
+    gap: 6px;
+  }
+
+  .dakuten-row .dakuten-btn {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .dakuten-row b {
+    flex: 0 0 5.5em;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .dakuten-box label {
+    display: block;
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .dakuten-box textarea {
+    display: block;
+    width: 100%;
+    min-height: 5.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #888;
+    border-radius: var(--border-radius);
+    background-color: var(--color-bg-card);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    resize: vertical;
+    field-sizing: content;
+  }
+
+  .dakuten-box textarea[readonly] {
+    background-color: var(--color-bg);
+  }
+
+  .dakuten-box textarea::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  .dakuten-box .dakuten-btn {
+    margin-top: 0.75rem;
+    padding: 0 20px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .dakuten-main {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dakuten-row {
+      display: block;
+    }
+
+    .dakuten-row div {
+      grid-template-columns: repeat(5, 44px);
+    }
+
+    .dakuten-row b {
+      display: block;
+      margin-bottom: 4px;
+    }
+  }
+</style>

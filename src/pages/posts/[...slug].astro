@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import DakutenTool from '../../components/DakutenTool.astro';
 import { readingMinutes } from '../../reading-time';
 
 export async function getStaticPaths() {
@@ -49,4 +50,5 @@ if (thumbnail) {
     </figure>
   )}
   <Content />
+  {post.data.tool === 'dakuten' && <DakutenTool />}
 </ArticleLayout>
