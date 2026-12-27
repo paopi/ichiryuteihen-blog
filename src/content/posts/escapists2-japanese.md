@@ -6,6 +6,9 @@ category: "ゲーム"
 description: "Steam版 The Escapists 2 を日本語化する方法。2026年12月17日の更新（1.1.10.1212099）に対応した有志のファイルを使い、Windows 11で日本語になることを確かめた手順です。"
 tags: ["Steam", "日本語化", "The Escapists 2"]
 thumbnail: "../../assets/escapists2-title-japanese.png"
+writer:
+  say: "ファイルを1つ入れ替えるだけで、ちゃんと日本語になったよ。有志の人に感謝。"
+  face: ../../assets/writer-face-talk.svg
 thumb:
   motif: "localize"
 ---

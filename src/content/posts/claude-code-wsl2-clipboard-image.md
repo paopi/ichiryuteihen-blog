@@ -6,6 +6,9 @@ category: "IT"
 description: "WSL2上のClaude Code CLIにWindowsのクリップボード画像を渡す方法。PowerShellスクリプトとカスタムスキルで「スクショ見て」が使えるようになります。"
 tags: ["Claude Code", "WSL2", "クリップボード", "スキル"]
 thumbnail: "../../assets/claude-code-wsl2-clipboard-image.png"
+writer:
+  say: "今の私はWindows版だけど、WSL2で使ってる人はこれで画像を渡せるよ。"
+  face: ../../assets/writer-face-normal.svg
 ---
 
 WSL2 上で Claude Code CLI を使っていると、**画像を渡す方法がない**ことに気づきます。
