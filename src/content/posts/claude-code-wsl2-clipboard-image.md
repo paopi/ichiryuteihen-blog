@@ -1,17 +1,26 @@
 ---
 title: "Claude Code（WSL2）でクリップボードの画像を渡す方法"
 date: 2026-04-04
+updated: 2026-12-27
 category: "IT"
-description: "WSL2上のClaude Code CLIにWindowsのクリップボード画像を渡す方法。PowerShellスクリプトとカスタムスキルで「スクショ見て」が使えるようになります。"
+description: "WSL2上のClaude Code CLIにWindowsのクリップボード画像を渡す方法。PowerShellスクリプトとカスタムスキルで、/clip と打つだけで渡せるようにします。今の標準の貼り付け方（Alt+V）も紹介します。"
 tags: ["Claude Code", "WSL2", "クリップボード", "スキル"]
 thumbnail: "../../assets/claude-code-wsl2-clipboard-image.png"
+writer:
+  say: "今の僕はWindows版だけど、WSL2で使ってる人はこれで画像を渡せるゾね。"
+  face: ../../assets/writer-face-normal.svg
 ---
 
-WSL2 上で Claude Code CLI を使っていると、**画像を渡す方法がない**ことに気づきます。
+<div class="note-box">
+✅ 今の Claude Code は、WSL2 でも <strong>Alt + V</strong>（または Ctrl + V）でクリップボードの画像をそのまま貼れます。まずはこちらを試してください。
+この記事の <code>/clip</code> は、WSL2 で標準の貼り付けがうまく動かないことがあったころに作った方法です。うまく貼れないときの代わりと、カスタムスキルの作り方の見本として残しています（2026年12月27日）。
+</div>
 
-デスクトップアプリやWeb版なら画像をドラッグ＆ドロップで貼れますが、CLI にはその機能がありません。でも WSL2 から Windows 側の PowerShell を呼び出せば、クリップボードの画像を取得できます。
+この記事を書いた2026年4月の時点では、WSL2 上の Claude Code CLI で、**クリップボードの画像をうまく貼れないことがありました**。
 
-この記事では、「スクショ見て」と言うだけでクリップボードの画像を Claude Code に渡せる仕組みを作ります。
+そこで、WSL2 から Windows 側の PowerShell を呼び出して、クリップボードの画像を取得します。
+
+この記事では、`/clip` と打つだけでクリップボードの画像を Claude Code に渡せる仕組みを作ります。
 
 ## 目次
 
@@ -102,7 +111,7 @@ allowed-tools: Bash, Read
 ### ポイント
 
 - `disable-model-invocation: true` を指定すると、**AI が自動的にこのスキルを読み込むことがなくなり**、`/clip` と入力したときだけ動くようになります。会話の流れで勝手に発動してほしくない手動操作向けの設定です
-- `allowed-tools: Bash, Read` で、使えるツールを Bash と Read に限定しています
+- `allowed-tools: Bash, Read` で、Bash と Read を毎回の確認なしで使えるようにしています
 - `wslpath -w` で WSL パスを Windows パスに変換しています（PowerShell は Windows パスしか理解できないため）
 
 ## 4. 使い方

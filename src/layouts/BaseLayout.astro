@@ -7,12 +7,13 @@ interface Props {
   /** 記事のサムネイル。未指定ならサイトアイコンを使う */
   ogImage?: { src: string; width: number; height: number };
   publishedTime?: string;
+  modifiedTime?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
   disableAds?: boolean;
 }
 
-const { title, description = 'ゲーム・ツールの小さなバグ修正、Windows互換性問題の解消、小さな面倒ごとを解消するTips集。', ogImage, publishedTime, ogType = 'website', noindex = false, disableAds = false } = Astro.props;
+const { title, description = 'ゲーム・ツールの小さなバグ修正、Windows互換性問題の解消、小さな面倒ごとを解消するTips集。', ogImage, publishedTime, modifiedTime, ogType = 'website', noindex = false, disableAds = false } = Astro.props;
 const siteUrl = import.meta.env.SITE ?? 'https://ichiryuteihen.com';
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = new URL(ogImage?.src ?? '/site-icon.png', siteUrl).href;
@@ -47,6 +48,7 @@ const isContact = Astro.url.pathname === '/contact/';
   {ogImage && <meta property="og:image:width" content={String(ogImage.width)} />}
   {ogImage && <meta property="og:image:height" content={String(ogImage.height)} />}
   {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
   <meta property="og:site_name" content="一留底辺ブログ" />
   <meta property="og:locale" content="ja_JP" />
   <!-- Twitter Card -->

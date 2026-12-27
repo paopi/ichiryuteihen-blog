@@ -466,7 +466,7 @@ img {
 /* --- エディトリアルサムネイル --- */
 .editorial-thumb {
   margin: -1.25rem -1.25rem 0;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 3 / 2;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -490,7 +490,7 @@ img {
 /* --- 画像サムネイル --- */
 .card-thumbnail-image {
   margin: -1.25rem -1.25rem 0;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 3 / 2;
   position: relative;
   overflow: hidden;
   border-radius: var(--border-radius) var(--border-radius) 0 0;
@@ -500,7 +500,16 @@ img {
   width: 100% !important;
   height: 100% !important;
   max-width: none;
-  object-fit: fill;
+  object-fit: cover;
+}
+
+/* 横長すぎる・正方形に近い画像は、切らずに全体を見せる */
+.card-thumbnail-image.is-contain {
+  background: #1a1a1a;
+}
+
+.card-thumbnail-image.is-contain img {
+  object-fit: contain;
 }
 
 .editorial-eyebrow {

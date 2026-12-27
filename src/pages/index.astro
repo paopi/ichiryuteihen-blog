@@ -36,10 +36,13 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
         const cat = post.data.category;
         const dateStr = post.data.date.toLocaleDateString('ja-JP');
         const thumb = post.data.thumb;
+        const image = post.data.thumbnail;
+        const ratio = image ? image.width / image.height : 0;
+        const isContain = ratio < 1.25 || ratio > 2;
         return (
           <article class="article-card" data-category={cat}>
             {post.data.thumbnail ? (
-              <div class="card-thumbnail-image">
+              <div class:list={['card-thumbnail-image', { 'is-contain': isContain }]}>
                 <Image src={post.data.thumbnail} alt={post.data.title} width={800} densities={[1]} />
                 <span class="editorial-eyebrow">{(categoryByLabel[cat] ?? fallbackCategory).eyebrowLabel}</span>
               </div>

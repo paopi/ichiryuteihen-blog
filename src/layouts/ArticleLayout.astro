@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   category: string;
   date: Date;
+  updated?: Date;
   readingMinutes: number;
   ogImage?: { src: string; width: number; height: number };
   writer?: { say: string; face: ImageMetadata };
@@ -17,17 +18,17 @@ interface Props {
   next?: { slug: string; title: string } | null;
 }
 
-const { title, description, category, date, readingMinutes, ogImage, writer, prev, next } = Astro.props;
+const { title, description, category, date, updated, readingMinutes, ogImage, writer, prev, next } = Astro.props;
 const badgeClass = getBadgeClass(category);
 
-const formattedDate = date.toLocaleDateString('ja-JP', {
+const formatDate = (value: Date) => value.toLocaleDateString('ja-JP', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 ---
 
-<BaseLayout title={`${title} - 一留底辺ブログ`} description={description} ogType="article" ogImage={ogImage} publishedTime={date.toISOString()}>
+<BaseLayout title={`${title} - 一留底辺ブログ`} description={description} ogType="article" ogImage={ogImage} publishedTime={date.toISOString()} modifiedTime={updated?.toISOString()}>
   <!-- パンくずリスト -->
   <nav class="breadcrumb" aria-label="パンくずリスト">
     <a href={`/`}>ホーム</a>
@@ -46,7 +47,8 @@ const formattedDate = date.toLocaleDateString('ja-JP', {
         <span class={`badge ${badgeClass}`}>{category}</span>
         <h1 class="article-title">{title}</h1>
         <div class="article-info">
-          <span>📅 {formattedDate}</span>
+          <span>📅 {formatDate(date)}</span>
+          {updated && <span>🔄 更新: {formatDate(updated)}</span>}
           <span>✍️ 一留</span>
           <span>⏱ 約{readingMinutes}分で読めます</span>
         </div>

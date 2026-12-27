@@ -6,7 +6,7 @@ description: "Windows 11のMicrosoft IMEで、日本語入力中のスペース�
 tags: ["Windows", "Windows 11", "文字入力", "IME", "半角スペース"]
 thumbnail: "../../assets/ime-half-width-space-thumbnail.png"
 writer:
-  say: "全角スペースって、見た目じゃ全然気づけないんだよね。"
+  say: "全角スペースって、見た目じゃ全然気づけないゾね。"
   face: ../../assets/writer-face-doubt.svg
 ---
 
