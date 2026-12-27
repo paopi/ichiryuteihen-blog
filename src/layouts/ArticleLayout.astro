@@ -6,6 +6,8 @@ import Comments from '../components/Comments.astro';
 import WriterBox from '../components/WriterBox.astro';
 import NavArticle from '../components/NavArticle.astro';
 import { badgeClass as getBadgeClass } from '../categories';
+import { articleJsonLd } from '../structured-data';
+import { authorName } from '../sns-links';
 
 interface Props {
   title: string;
@@ -23,6 +25,17 @@ interface Props {
 const { title, description, category, date, updated, readingMinutes, ogImage, writer, prev, next } = Astro.props;
 const badgeClass = getBadgeClass(category);
 
+const siteUrl = import.meta.env.SITE ?? 'https://ichiryuteihen.com';
+const jsonLd = articleJsonLd({
+  title,
+  description,
+  pageUrl: new URL(Astro.url.pathname, siteUrl).href,
+  siteUrl,
+  date,
+  updated,
+  imageUrl: ogImage && new URL(ogImage.src, siteUrl).href,
+});
+
 const formatDate = (value: Date) => value.toLocaleDateString('ja-JP', {
   year: 'numeric',
   month: 'long',
@@ -30,7 +43,7 @@ const formatDate = (value: Date) => value.toLocaleDateString('ja-JP', {
 });
 ---
 
-<BaseLayout title={`${title} - 一留底辺ブログ`} description={description} ogType="article" ogImage={ogImage} publishedTime={date.toISOString()} modifiedTime={updated?.toISOString()}>
+<BaseLayout title={`${title} - 一留底辺ブログ`} description={description} ogType="article" ogImage={ogImage} publishedTime={date.toISOString()} modifiedTime={updated?.toISOString()} jsonLd={jsonLd}>
   <!-- パンくずリスト -->
   <nav class="breadcrumb" aria-label="パンくずリスト">
     <a href={`/`}>ホーム</a>
@@ -51,7 +64,7 @@ const formatDate = (value: Date) => value.toLocaleDateString('ja-JP', {
         <div class="article-info">
           <span>📅 {formatDate(date)}</span>
           {updated && <span>🔄 更新: {formatDate(updated)}</span>}
-          <span>✍️ 一留</span>
+          <span>✍️ {authorName}</span>
           <span>⏱ 約{readingMinutes}分で読めます</span>
         </div>
       </header>

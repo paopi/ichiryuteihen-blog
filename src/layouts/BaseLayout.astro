@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import { authorName, snsLinks } from '../sns-links';
+import SnsIcon from '../components/SnsIcon.astro';
+import { toJsonLdText } from '../structured-data';
 
 interface Props {
   title: string;
@@ -11,9 +14,11 @@ interface Props {
   ogType?: 'website' | 'article';
   noindex?: boolean;
   disableAds?: boolean;
+  /** 検索エンジン向けの構造化データ（JSON-LD） */
+  jsonLd?: object;
 }
 
-const { title, description = 'ゲーム・ツールの小さなバグ修正、Windows互換性問題の解消、小さな面倒ごとを解消するTips集。', ogImage, publishedTime, modifiedTime, ogType = 'website', noindex = false, disableAds = false } = Astro.props;
+const { title, description = 'ゲーム・ツールの小さなバグ修正、Windows互換性問題の解消、小さな面倒ごとを解消するTips集。', ogImage, publishedTime, modifiedTime, ogType = 'website', noindex = false, disableAds = false, jsonLd } = Astro.props;
 const siteUrl = import.meta.env.SITE ?? 'https://ichiryuteihen.com';
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = new URL(ogImage?.src ?? '/site-icon.png', siteUrl).href;
@@ -56,6 +61,7 @@ const isContact = Astro.url.pathname === '/contact/';
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageUrl} />
+  {jsonLd && <script is:inline type="application/ld+json" set:html={toJsonLdText(jsonLd)} />}
   <!-- Google tag (gtag.js) -->
   {isProd && <script async src="https://www.googletagmanager.com/gtag/js?id=G-GC756HS97G"></script>}
   {isProd && <script is:inline>
@@ -95,6 +101,13 @@ const isContact = Astro.url.pathname === '/contact/';
           </a>
         </div>
 
+        <!-- XとYouTubeのアイコン（PCだけ。スマホは幅が足りないので、メニューの中に出す） -->
+        <ul class="header-sns">
+          {snsLinks.map((link) => (
+            <li><a href={link.url} rel="me noopener" target="_blank" aria-label={`${link.text}（新しいタブで開く）`} title={link.text}><SnsIcon service={link.service} mono /></a></li>
+          ))}
+        </ul>
+
         <!-- テーマ切替（右上絶対配置） -->
         <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
           🌙 ダーク
@@ -112,6 +125,11 @@ const isContact = Astro.url.pathname === '/contact/';
             <li><a href={`/#game`} data-category-link="game">ゲーム</a></li>
             <li><a href={`/#it`} data-category-link="it">IT</a></li>
             <li><a href={`/#other`} data-category-link="other">その他</a></li>
+            <li class="nav-sns">
+              {snsLinks.map((link) => (
+                <a href={link.url} rel="me noopener" target="_blank" aria-label={`${link.text}（新しいタブで開く）`} title={link.text}><SnsIcon service={link.service} mono /></a>
+              ))}
+            </li>
           </ul>
         </nav>
 
@@ -134,10 +152,15 @@ const isContact = Astro.url.pathname === '/contact/';
   <!-- ============ フッター ============ -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <nav class="footer-links">
+      <nav class="footer-links" aria-label="サイトの案内">
         <a href={`/`} aria-current={isHome ? 'page' : undefined}>ホーム</a>
         <a href="/contact/" aria-current={isContact ? 'page' : undefined}>お問い合わせ</a>
         <a href="/privacy/" aria-current={isPrivacy ? 'page' : undefined}>プライバシーポリシー</a>
+      </nav>
+      <nav class="footer-links" aria-label={`${authorName}のXとYouTube`}>
+        {snsLinks.map((link) => (
+          <a href={link.url} rel="me noopener" target="_blank">{link.text}<span class="sr-only">（新しいタブで開く）</span></a>
+        ))}
       </nav>
       <p class="footer-copy">© 2018–{new Date().getFullYear()} 一留底辺ブログ. All rights reserved.</p>
     </div>

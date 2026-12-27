@@ -1,6 +1,8 @@
 ---
 // 記事の最後に出す「書いた人」の枠。吹き出しと顔は、記事の先頭の writer で指定する
 import type { ImageMetadata } from 'astro';
+import { authorName, eiyuSensoShiUrl, snsLinks } from '../sns-links';
+import SnsIcon from './SnsIcon.astro';
 
 interface Props {
   say: string;
@@ -14,16 +16,22 @@ const { say, face } = Astro.props;
   <div class="writer-text">
     <p class="writer-say">{say}</p>
     <p class="writer-who">
-      <strong>書いた人: 一留</strong><br />
-      自作ゲームや解説動画を作りながら、困ったことと直し方を書いています。
+      <strong>書いた人: {authorName}</strong><br />
+      YouTubeで<a href={eiyuSensoShiUrl} rel="me noopener" target="_blank">『英雄戦争史』<span class="sr-only">（新しいタブで開く）</span></a>という解説動画を作っています。自作ゲームも作りながら、困ったことと直し方を書いています。
     </p>
   </div>
   <img class="writer-face" src={face.src} alt="" width="112" height="112" loading="lazy" decoding="async" />
+  <ul class="writer-links">
+    {snsLinks.map((link) => (
+      <li><a href={link.url} rel="me noopener" target="_blank"><SnsIcon service={link.service} /><span class="sr-only">{link.service} </span>{link.button}<span class="sr-only">（新しいタブで開く）</span></a></li>
+    ))}
+  </ul>
 </aside>
 
 <style>
   .writer {
     display: flex;
+    flex-wrap: wrap;
     gap: 18px;
     align-items: flex-start;
     margin: 40px 0;
@@ -62,6 +70,48 @@ const { say, face } = Astro.props;
     margin: 12px 0 0;
     font-size: 14px;
     line-height: 1.7;
+  }
+
+  .writer-who a {
+    position: relative;
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .writer-who a:hover {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* XとYouTubeへのボタン。吹き出しと顔の下に、横いっぱいの1段で置く */
+  .writer-links {
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .writer-links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 5px 16px 5px 14px;
+    border: 1px solid #888;
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    font-size: 13px;
+    line-height: 1.5;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .writer-links a:hover {
+    border-color: var(--color-link);
+    color: var(--color-link);
   }
 
   .writer-face {
