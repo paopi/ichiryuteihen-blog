@@ -4,6 +4,7 @@ date: 2026-12-27
 category: "IT"
 description: "Windows 11のMicrosoft IMEで、日本語入力中のスペースを常に半角にする設定を画像付きで解説。設定の「全般」でスペースを「常に半角」に変えるだけです。"
 tags: ["Windows", "Windows 11", "文字入力", "IME", "半角スペース"]
+thumbnail: "../../assets/ime-half-width-space-thumbnail.png"
 writer:
   say: "全角スペースって、見た目じゃ全然気づけないんだよね。"
   face: ../../assets/writer-face-doubt.svg
