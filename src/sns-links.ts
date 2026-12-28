@@ -8,6 +8,9 @@ export const authorName = '一留底辺';
 
 export const eiyuSensoShiUrl = 'https://www.youtube.com/channel/UC24Dzcs424GIQw_e-7OpLUQ';
 
+/** 『英雄戦争史』の再生リスト。第1話から順に再生される */
+export const eiyuSensoShiPlaylistUrl = 'https://www.youtube.com/watch?v=jY2sWz8j7I8&list=PLfNQr_gLqtuI';
+
 /**
  * service: アイコンの種類と、読み上げ用のサービス名
  * button : 「書いた人」の枠のボタンの文字（左にアイコンが付く）。

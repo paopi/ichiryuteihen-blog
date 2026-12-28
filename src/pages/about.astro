@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SnsIcon from '../components/SnsIcon.astro';
+import { authorName, eiyuSensoShiUrl, eiyuSensoShiPlaylistUrl, snsLinks } from '../sns-links';
+import banner from '../assets/eiyu-senso-shi-banner.png';
+import faceNormal from '../assets/writer-face-normal.svg';
+import faceTalk from '../assets/writer-face-talk.svg';
+import faceDoubt from '../assets/writer-face-doubt.svg';
+
+const x = snsLinks.find((link) => link.service === 'X')!;
+
+// 自動広告が作った物のカードの中に入ると崩れるので、このページには広告を出さない（disableAds）
+---
+
+<BaseLayout
+  title="自己紹介と作った物 - 一留底辺ブログ"
+  description="広く浅く、ミーハーに生きている一留底辺の自己紹介です。ゲームやAIの話、ずんだもんの解説動画『英雄戦争史』、イメージキャラのペンギンを紹介します。"
+  disableAds
+>
+  <main id="main-content" tabindex="-1">
+    <article class="article-page">
+      <header class="article-header">
+        <h1 class="article-title">自己紹介</h1>
+      </header>
+
+      <div class="article-body">
+        <div class="about-lead">
+          <img class="about-face" src={faceNormal.src} alt="" width="112" height="112" />
+          <div>
+            <p class="about-name">{authorName}</p>
+            <p>広く浅く、ミーハーに生きています。</p>
+          </div>
+        </div>
+        <p class="about-more">ゲームはLoL、APEX、PoE2と、流行りをひと通り。今はAIで動画やアプリを作って遊んでいます。ウクレレは、はじくだけ。<a href={x.url} rel="me noopener" target="_blank">X<span class="sr-only">（新しいタブで開く）</span></a>ではくだらないポストをしています。</p>
+        <p>ブログには、困ったことと直し方を書いています。</p>
+
+        <h2>作った物</h2>
+        <section class="about-work" aria-labelledby="work-eiyu">
+          <Image src={banner} alt="光る大樹、人間の城、紫の空の下の魔族の城が並ぶ絵" width={1060} densities={[1]} />
+          <div class="about-work-text">
+            <h3 id="work-eiyu">英雄戦争史</h3>
+            <p>ずんだもんと四国めたんが、ある異世界の戦争の歴史を解説する動画です。全12話の予定。</p>
+            <p class="about-work-links">
+              <a class="about-button" href={eiyuSensoShiPlaylistUrl} rel="noopener" target="_blank"><SnsIcon service="YouTube" />第1話から見る<span class="sr-only">（YouTube、新しいタブで開く）</span></a>
+              <a href={eiyuSensoShiUrl} rel="me noopener" target="_blank">チャンネルを見る<span class="sr-only">（YouTube、新しいタブで開く）</span></a>
+            </p>
+          </div>
+        </section>
+
+        <h2>ペンギン</h2>
+        <p>私が手描きしたイメージキャラです。記事の最後に出てきます。</p>
+        <div class="about-penguin">
+          <p class="about-say">僕の顔は、記事によって変わるゾね。</p>
+          <div class="about-faces">
+            <img src={faceNormal.src} alt="ふつうの顔のペンギン" width="96" height="96" loading="lazy" decoding="async" />
+            <img src={faceTalk.src} alt="しゃべっているペンギン" width="96" height="96" loading="lazy" decoding="async" />
+            <img src={faceDoubt.src} alt="疑っているペンギン" width="96" height="96" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <h2>連絡先</h2>
+        <p>感想や間違いの指摘は、<a href="/contact/">お問い合わせ</a>か<a href={x.url} rel="me noopener" target="_blank">X<span class="sr-only">（新しいタブで開く）</span></a>へどうぞ。</p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-lead {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .about-lead p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-lead .about-name {
+    margin-bottom: 0.25rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .about-more {
+    margin-top: 1rem;
+  }
+
+  .about-face,
+  .about-faces img {
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ebe7de;
+  }
+
+  .about-face {
+    width: 112px;
+    height: 112px;
+  }
+
+  .about-work {
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: var(--color-bg);
+  }
+
+  /* Image が出す img にも当てる */
+  .about-work > :global(img) {
+    width: 100%;
+    aspect-ratio: 5 / 1;
+    object-fit: cover;
+    object-position: 40% 50%;
+  }
+
+  .about-work-text {
+    padding: 1.25rem;
+  }
+
+  .about-work h3 {
+    margin-top: 0;
+  }
+
+  .about-work .about-work-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .about-work .about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 5px 18px 5px 14px;
+    border: 1px solid #888;
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .about-work .about-button:hover {
+    border-color: var(--color-link);
+    color: var(--color-link);
+  }
+
+  /* 吹き出しは、記事の最後の「書いた人」の枠と同じ形。しっぽは下のペンギンを指す */
+  .about-say {
+    position: relative;
+    width: fit-content;
+    padding: 14px 18px;
+    border: 2px solid #888;
+    border-radius: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .about-say::before {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 40px;
+    width: 16px;
+    height: 16px;
+    border: solid #888;
+    border-width: 0 2px 2px 0;
+    background-color: var(--color-article-bg);
+    transform: rotate(45deg);
+  }
+
+  .about-faces {
+    display: flex;
+    gap: 14px;
+  }
+
+  .about-faces img {
+    width: 96px;
+    height: 96px;
+  }
+
+  @media (max-width: 480px) {
+    .about-lead {
+      gap: 14px;
+    }
+
+    .about-face {
+      width: 84px;
+      height: 84px;
+    }
+
+    .about-work > :global(img) {
+      aspect-ratio: 3 / 1;
+      object-position: 30% 50%;
+    }
+
+    .about-work-text {
+      padding: 1rem;
+    }
+
+    /* 幅320pxのスマホでは3羽が入りきらないので、縮める */
+    .about-faces img {
+      flex: 0 1 80px;
+      min-width: 0;
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+</style>

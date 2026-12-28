@@ -16,7 +16,7 @@ const { say, face } = Astro.props;
   <div class="writer-text">
     <p class="writer-say">{say}</p>
     <p class="writer-who">
-      <strong>書いた人: {authorName}</strong><br />
+      <strong>書いた人: <a href="/about/">{authorName}</a></strong><br />
       YouTubeで<a href={eiyuSensoShiUrl} rel="me noopener" target="_blank">『英雄戦争史』<span class="sr-only">（新しいタブで開く）</span></a>という解説動画を作っています。自作ゲームも作りながら、困ったことと直し方を書いています。
     </p>
   </div>
